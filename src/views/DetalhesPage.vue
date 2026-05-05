@@ -74,7 +74,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { 
   IonPage, IonHeader, IonToolbar, IonTitle, IonContent,
@@ -87,7 +87,7 @@ import { useAppStore } from '@/composables/useAppStore';
 
 const route = useRoute();
 const { livros } = useAppStore();
-
+// puxa o parametro do livro 
 const livroId = route.params.id as string;
 const livro = ref(livros.value.find(l => l.id === livroId));
 
@@ -95,10 +95,6 @@ const livro = ref(livros.value.find(l => l.id === livroId));
 console.log('ID do livro:', livroId);
 console.log('Livro encontrado:', livro.value);
 
-onMounted(() => {
-  livro.value = livros.value.find(l => l.id === livroId);
-  console.log('Livro atualizado:', livro.value);
-});
 </script>
 
 <style scoped>

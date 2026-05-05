@@ -1,6 +1,7 @@
-    // src/composables/useAppStore.ts
+
     import { ref, computed } from 'vue';
 
+    // interface do livro 
     interface Livro {
       id: string;
       nome: string;
@@ -11,14 +12,15 @@
       favorito: boolean;
       
     }
-
+ 
+    // interface usuario 
     interface Usuario {
       id: number;
       nome: string;
       email: string;
     }
 
-    // Estado global
+    // Estado global ( como vai ficar inicialmente )
     const usuario = ref<Usuario | null>(null);
     const livros = ref<Livro[]>([
       {
@@ -50,19 +52,19 @@
       }
     ]);
 
-    // Carregar dados salvos
+    // Carregar dados salvos 
     function carregarDados() {
       const usuarioSalvo = localStorage.getItem('usuario');
       if (usuarioSalvo) {
         try {
-          usuario.value = JSON.parse(usuarioSalvo);
+          usuario.value = JSON.parse(usuarioSalvo); // json que carrega no navegador 
           console.log('Usuário carregado:', usuario.value);
         } catch(e) {
           console.error('Erro ao carregar usuário:', e);
         }
       }
       
-      const livrosSalvos = localStorage.getItem('livros');
+      const livrosSalvos = localStorage.getItem('livros');  //mesma coisa pros livros igual o do usuario 
       if (livrosSalvos) {
         try {
           livros.value = JSON.parse(livrosSalvos);
@@ -83,8 +85,8 @@
     carregarDados();
 
     export function useAppStore() {
-      // ========== AUTENTICAÇÃO ==========
-      const estaLogado = computed(() => {
+      // verificacao do login 
+      const estaLogado = computed(() => {    
         const logado = !!usuario.value;
         console.log('estaLogado:', logado);
         return logado;
@@ -96,7 +98,7 @@
       function fazerLogin(email: string, senha: string) {
         console.log('Tentando login com:', email, senha);
         
-        // TESTE: Aceita qualquer email com senha 123456
+       // login e cadastro so com essa senha e o email e qualquer um 
         if (senha === '123456') {
           usuario.value = {
             id: 1,
